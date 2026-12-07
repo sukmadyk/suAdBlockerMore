@@ -1,0 +1,39 @@
+/*
+  Kosmetické skrývání: schová reklamní prvky a prázdná místa po zablokovaných reklamách.
+  Selektory jsou záměrně opatrné, aby neskrývaly běžný obsah stránek.
+  Nový selektor přidej do seznamu níže (oddělený čárkou).
+*/
+
+/* Google AdSense a Google Ad Manager */
+ins.adsbygoogle,
+[data-ad-slot],
+div[id^="div-gpt-ad"],
+div[id^="google_ads_iframe"],
+iframe[id^="google_ads_iframe"],
+
+/* Rámečky načítané z reklamních serverů */
+iframe[src*="doubleclick.net"],
+iframe[src*="googlesyndication.com"],
+iframe[src*="amazon-adsystem.com"],
+iframe[src*="adnxs.com"],
+
+/* Doporučený „sponzorovaný“ obsah */
+div[id^="taboola-"],
+.trc_related_container,
+.OUTBRAIN,
+
+/* České reklamní systémy (Sklik, Adform, eTarget) */
+.sklik,
+.sklik-block,
+.sklik-box,
+[id^="sklikReklama"],
+.adform-adbox,
+.etarget,
+[id^="etarget"],
+
+/* Obvyklé názvy reklamních bloků */
+.ad-banner,
+.ad-container,
+.advertisement {
+  display: none !important;
+}

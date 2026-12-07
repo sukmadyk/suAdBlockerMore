@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "suAdBlockerMore",
+  "description": "Jednoduchý blokovač reklam: blokuje reklamní servery a skrývá reklamní prvky na stránkách.",
+  "version": "0.5.1",
+  "permissions": ["declarativeNetRequest", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "suAdBlockerMore",
+    "default_popup": "popup.html"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "reklamni_servery",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}

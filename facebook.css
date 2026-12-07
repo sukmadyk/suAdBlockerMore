@@ -1,0 +1,16 @@
+/*
+  suAdBlockerMore – reklamy na Facebooku.
+
+  Facebook posílá reklamy ze stejného serveru jako běžné příspěvky, takže je nejde
+  zablokovat podle domény. Odkazy reklam ale mají atribut "attributionsrc"
+  (měření konverzí reklam), který běžné příspěvky nemají. Hodnoty atributů
+  Facebook přehazuje, aby zmátl blokovače, samotný název atributu ale zůstává.
+*/
+
+/* Pravý sloupec: blok „Sponzorováno“ s reklamami */
+[role="complementary"] section:has(a[attributionsrc]),
+
+/* Zeď: sponzorované příspěvky */
+div[aria-posinset]:has(a[attributionsrc]) {
+  display: none !important;
+}
