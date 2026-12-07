@@ -29,6 +29,7 @@ Jednoduchý blokovač reklam pro Google Chrome (Manifest V3).
 | `nastaveni.js`  | logika vypínání na webech (výjimky v blokování a vkládání skriptů) |
 | `background.js` | po instalaci a startu Chrome obnoví nastavení                    |
 | `popup.html`, `popup.js` | okno, které se otevře po kliknutí na ikonu pluginu      |
+| `icons/`        | ikona pluginu (16, 32, 48 a 128 px)                              |
 
 ## Instalace do Chrome
 
@@ -181,5 +182,4 @@ by skryl i běžný obsah.
 ## Známá omezení
 
 - Reklamy ve videích (YouTube apod.) touto metodou blokovat nejde spolehlivě.
-- Plugin nemá vlastní ikonu; Chrome místo ní ukazuje písmeno „M“.
 - Vypnutý web jde znovu zapnout jen tak, že ho otevřeš a použiješ tlačítko v okně pluginu.
