@@ -1,12 +1,12 @@
 # suAdBlockerMore
 
-Česky | [English](README.en.md)
+[Česky](README.cs.md) | English
 
-Jednoduchý blokovač reklam pro Google Chrome. Blokuje reklamní servery včetně českých
-reklamních systémů a skrývá reklamy na stránkách i na Facebooku. Obchází také reklamy
-ve streamech na Twitchi a Kicku.
+A simple ad blocker for Google Chrome. It blocks ad servers, including Czech ad networks,
+and hides ads on web pages and on Facebook. It also gets around the ads built into
+Twitch and Kick streams.
 
-Na konkrétním webu ho vypneš kliknutím na ikonu pluginu v liště.
+You can turn it off on a specific site by clicking the plugin icon in the toolbar.
 
-**Instalace:** v `chrome://extensions` zapni **Režim pro vývojáře**, klikni na
-**Načíst rozbalené** a vyber tuto složku.
+**Installation:** open `chrome://extensions`, turn on **Developer mode**, click
+**Load unpacked** and select this folder.
