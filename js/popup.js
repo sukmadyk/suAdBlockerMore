@@ -1,47 +1,47 @@
 // Okno pluginu: ukáže aktuální web a umožní na něm blokování vypnout nebo zapnout.
-import { domenaZUrl, jeVypnuto, nastavVypnuto } from './nastaveni.js';
+import { domainFromUrl, isDisabled, setDisabled } from './settings.js';
 
-const elWeb = document.getElementById('web');
-const elDomena = document.getElementById('domena');
-const elStav = document.getElementById('stav');
-const elNepodporovano = document.getElementById('nepodporovano');
-const tlacitko = document.getElementById('prepnout');
+const siteSection = document.getElementById('site');
+const domainLabel = document.getElementById('domain');
+const statusLabel = document.getElementById('status');
+const unsupportedNote = document.getElementById('unsupported');
+const toggleButton = document.getElementById('toggle');
 
-function zobrazStav(vypnuto) {
-  elStav.textContent = vypnuto ? 'Blokování je na tomto webu vypnuté' : 'Blokování je zapnuté';
-  elStav.classList.toggle('zapnuto', !vypnuto);
-  tlacitko.textContent = vypnuto ? 'Zapnout na tomto webu' : 'Vypnout na tomto webu';
+function showStatus(disabled) {
+  statusLabel.textContent = disabled ? 'Blokování je na tomto webu vypnuté' : 'Blokování je zapnuté';
+  statusLabel.classList.toggle('enabled', !disabled);
+  toggleButton.textContent = disabled ? 'Zapnout na tomto webu' : 'Vypnout na tomto webu';
 }
 
-async function spust() {
-  const [karta] = await chrome.tabs.query({ active: true, currentWindow: true });
-  const domena = domenaZUrl(karta?.url ?? '');
+async function init() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const domain = domainFromUrl(tab?.url ?? '');
 
-  if (!domena) {
-    elNepodporovano.hidden = false;
+  if (!domain) {
+    unsupportedNote.hidden = false;
     return;
   }
 
-  let vypnuto = await jeVypnuto(domena);
-  elDomena.textContent = domena;
-  zobrazStav(vypnuto);
-  elWeb.hidden = false;
+  let disabled = await isDisabled(domain);
+  domainLabel.textContent = domain;
+  showStatus(disabled);
+  siteSection.hidden = false;
 
-  tlacitko.addEventListener('click', async () => {
-    tlacitko.disabled = true;
+  toggleButton.addEventListener('click', async () => {
+    toggleButton.disabled = true;
     try {
-      vypnuto = !vypnuto;
-      await nastavVypnuto(domena, vypnuto);
-      zobrazStav(vypnuto);
-      await chrome.tabs.reload(karta.id);
-    } catch (chyba) {
-      vypnuto = !vypnuto;
-      zobrazStav(vypnuto);
-      elStav.textContent = 'Nastavení se nepodařilo uložit: ' + chyba.message;
+      disabled = !disabled;
+      await setDisabled(domain, disabled);
+      showStatus(disabled);
+      await chrome.tabs.reload(tab.id);
+    } catch (error) {
+      disabled = !disabled;
+      showStatus(disabled);
+      statusLabel.textContent = 'Nastavení se nepodařilo uložit: ' + error.message;
     } finally {
-      tlacitko.disabled = false;
+      toggleButton.disabled = false;
     }
   });
 }
 
-spust();
+init();

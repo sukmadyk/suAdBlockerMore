@@ -1,11 +1,11 @@
 // Service worker pluginu: po instalaci, aktualizaci a startu prohlížeče
-// znovu nastaví výjimky a vkládání skryt.css podle uloženého seznamu webů.
-import { aplikujNastaveni } from './nastaveni.js';
+// znovu nastaví výjimky a vkládání skriptů podle uloženého seznamu webů.
+import { applySettings } from './settings.js';
 
 chrome.runtime.onInstalled.addListener(() => {
-  aplikujNastaveni();
+  applySettings();
 });
 
 chrome.runtime.onStartup.addListener(() => {
-  aplikujNastaveni();
+  applySettings();
 });

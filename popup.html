@@ -6,32 +6,32 @@
   <style>
     :root {
       color-scheme: light dark;
-      --pozadi: #ffffff;
+      --background: #ffffff;
       --text: #1f2328;
-      --slaby-text: #656d76;
-      --okraj: #d8dee4;
-      --zapnuto: #1a7f37;
-      --vypnuto: #8c959f;
-      --tlacitko: #0969da;
-      --tlacitko-text: #ffffff;
+      --muted-text: #656d76;
+      --border: #d8dee4;
+      --enabled: #1a7f37;
+      --disabled: #8c959f;
+      --button: #0969da;
+      --button-text: #ffffff;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --pozadi: #1f2328;
+        --background: #1f2328;
         --text: #e6edf3;
-        --slaby-text: #9198a1;
-        --okraj: #3d444d;
-        --zapnuto: #3fb950;
-        --vypnuto: #9198a1;
-        --tlacitko: #4493f8;
-        --tlacitko-text: #0d1117;
+        --muted-text: #9198a1;
+        --border: #3d444d;
+        --enabled: #3fb950;
+        --disabled: #9198a1;
+        --button: #4493f8;
+        --button-text: #0d1117;
       }
     }
     body {
       margin: 0;
       width: 280px;
       font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--pozadi);
+      background: var(--background);
       color: var(--text);
     }
     header {
@@ -39,7 +39,7 @@
       align-items: center;
       gap: 8px;
       padding: 12px 16px;
-      border-bottom: 1px solid var(--okraj);
+      border-bottom: 1px solid var(--border);
       font-weight: 600;
     }
     header img {
@@ -49,35 +49,35 @@
     main {
       padding: 14px 16px 16px;
     }
-    #domena {
+    #domain {
       font-size: 16px;
       font-weight: 600;
       word-break: break-all;
     }
-    #stav {
+    #status {
       display: flex;
       align-items: center;
       gap: 8px;
       margin: 6px 0 14px;
-      color: var(--slaby-text);
+      color: var(--muted-text);
     }
-    #stav::before {
+    #status::before {
       content: "";
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--vypnuto);
+      background: var(--disabled);
     }
-    #stav.zapnuto::before {
-      background: var(--zapnuto);
+    #status.enabled::before {
+      background: var(--enabled);
     }
     button {
       width: 100%;
       padding: 8px 12px;
       border: 0;
       border-radius: 6px;
-      background: var(--tlacitko);
-      color: var(--tlacitko-text);
+      background: var(--button);
+      color: var(--button-text);
       font: inherit;
       font-weight: 600;
       cursor: pointer;
@@ -86,10 +86,10 @@
       opacity: 0.6;
       cursor: default;
     }
-    .poznamka {
+    .note {
       margin: 10px 0 0;
       font-size: 12px;
-      color: var(--slaby-text);
+      color: var(--muted-text);
     }
     [hidden] {
       display: none !important;
@@ -99,13 +99,13 @@
 <body>
   <header><img src="icons/icon-32.png" alt="">suAdBlockerMore</header>
   <main>
-    <div id="web" hidden>
-      <div id="domena"></div>
-      <div id="stav"></div>
-      <button id="prepnout" type="button"></button>
-      <p class="poznamka">Po přepnutí se stránka znovu načte.</p>
+    <div id="site" hidden>
+      <div id="domain"></div>
+      <div id="status"></div>
+      <button id="toggle" type="button"></button>
+      <p class="note">Po přepnutí se stránka znovu načte.</p>
     </div>
-    <p id="nepodporovano" class="poznamka" hidden>
+    <p id="unsupported" class="note" hidden>
       Na této stránce plugin nefunguje. Funguje jen na běžných webech (http a https).
     </p>
   </main>

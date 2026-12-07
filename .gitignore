@@ -4,3 +4,6 @@ _metadata/
 # Jen lokálně: podrobná dokumentace a popis release
 DETAILS.md
 release-notes.md
+
+# Nastavení editoru JetBrains (IntelliJ, WebStorm…)
+.idea/

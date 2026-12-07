@@ -8,48 +8,48 @@
 // a v žádosti o přístup ke streamu (GraphQL operace PlaybackAccessToken)
 // zamění typ přehrávače "site" za "popout".
 (() => {
-  const PUVODNI_TYP = 'site';
-  const NAHRADNI_TYP = 'popout';
-  const puvodniFetch = window.fetch;
+  const ORIGINAL_PLAYER_TYPE = 'site';
+  const AD_FREE_PLAYER_TYPE = 'popout';
+  const originalFetch = window.fetch;
 
   // Vrátí upravené tělo požadavku, nebo null, když není co měnit.
-  function upravTelo(telo) {
+  function rewriteBody(body) {
     let data;
     try {
-      data = JSON.parse(telo);
+      data = JSON.parse(body);
     } catch {
       return null;
     }
-    const operace = Array.isArray(data) ? data : [data];
-    let zmeneno = false;
-    for (const op of operace) {
+    const operations = Array.isArray(data) ? data : [data];
+    let changed = false;
+    for (const operation of operations) {
       if (
-        op &&
-        /^PlaybackAccessToken/.test(op.operationName || '') &&
-        op.variables?.playerType === PUVODNI_TYP
+        operation &&
+        /^PlaybackAccessToken/.test(operation.operationName || '') &&
+        operation.variables?.playerType === ORIGINAL_PLAYER_TYPE
       ) {
-        op.variables.playerType = NAHRADNI_TYP;
-        zmeneno = true;
-        console.info(`[suAdBlockerMore] Twitch: stream „${op.variables.login || op.variables.vodID}“ se načte bez reklam (typ přehrávače ${NAHRADNI_TYP}).`);
+        operation.variables.playerType = AD_FREE_PLAYER_TYPE;
+        changed = true;
+        console.info(`[suAdBlockerMore] Twitch: stream „${operation.variables.login || operation.variables.vodID}“ se načte bez reklam (typ přehrávače ${AD_FREE_PLAYER_TYPE}).`);
       }
     }
-    return zmeneno ? JSON.stringify(data) : null;
+    return changed ? JSON.stringify(data) : null;
   }
 
-  function fetchBezReklam(vstup, nastaveni) {
+  function fetchWithoutAds(input, init) {
     try {
-      const url = typeof vstup === 'string' ? vstup : vstup instanceof URL ? vstup.href : vstup?.url;
-      if (url && url.startsWith('https://gql.twitch.tv/') && typeof nastaveni?.body === 'string') {
-        const noveTelo = upravTelo(nastaveni.body);
-        if (noveTelo) nastaveni = { ...nastaveni, body: noveTelo };
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input?.url;
+      if (url && url.startsWith('https://gql.twitch.tv/') && typeof init?.body === 'string') {
+        const newBody = rewriteBody(init.body);
+        if (newBody) init = { ...init, body: newBody };
       }
-    } catch (chyba) {
-      console.warn('[suAdBlockerMore] Twitch: úprava požadavku selhala', chyba);
+    } catch (error) {
+      console.warn('[suAdBlockerMore] Twitch: úprava požadavku selhala', error);
     }
-    return puvodniFetch.call(this, vstup, nastaveni);
+    return originalFetch.call(this, input, init);
   }
 
   // Ať se upravený fetch navenek tváří jako původní.
-  fetchBezReklam.toString = () => puvodniFetch.toString();
-  window.fetch = fetchBezReklam;
+  fetchWithoutAds.toString = () => originalFetch.toString();
+  window.fetch = fetchWithoutAds;
 })();

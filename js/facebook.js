@@ -5,35 +5,35 @@
 // které mají štítek „Sponzorováno“. Facebook do štítku vkládá neviditelné znaky
 // (např. mezeru nulové šířky), proto se před porovnáním odstraní.
 (() => {
-  const STITKY = new Set(['Sponzorováno', 'Sponzorované', 'Sponsored']);
-  const NEVIDITELNE = /[\s\u200b-\u200d\u2060\ufeff]/g;
-  const OZNACENI = 'data-suadblockermore-skryto';
+  const SPONSORED_LABELS = new Set(['Sponzorováno', 'Sponzorované', 'Sponsored']);
+  const INVISIBLE_CHARS = /[\s\u200b-\u200d\u2060\ufeff]/g;
+  const HIDDEN_MARKER = 'data-suadblockermore-hidden';
 
-  function jeSponzorovany(prispevek) {
-    for (const el of prispevek.querySelectorAll('span, a')) {
+  function isSponsored(post) {
+    for (const element of post.querySelectorAll('span, a')) {
       // Štítek je krátký prvek s nejvýš pár vnořenými prvky.
-      if (el.childElementCount > 3) continue;
-      if (STITKY.has(el.textContent.replace(NEVIDITELNE, ''))) return true;
+      if (element.childElementCount > 3) continue;
+      if (SPONSORED_LABELS.has(element.textContent.replace(INVISIBLE_CHARS, ''))) return true;
     }
     return false;
   }
 
-  function zkontrolujZed() {
-    naplanovano = false;
-    for (const prispevek of document.querySelectorAll(`div[aria-posinset]:not([${OZNACENI}])`)) {
-      if (jeSponzorovany(prispevek)) {
-        prispevek.setAttribute(OZNACENI, '');
-        prispevek.style.setProperty('display', 'none', 'important');
+  function scanFeed() {
+    scanScheduled = false;
+    for (const post of document.querySelectorAll(`div[aria-posinset]:not([${HIDDEN_MARKER}])`)) {
+      if (isSponsored(post)) {
+        post.setAttribute(HIDDEN_MARKER, '');
+        post.style.setProperty('display', 'none', 'important');
       }
     }
   }
 
   // Facebook načítá příspěvky průběžně; kontrola se spouští nejvýš dvakrát za sekundu.
-  let naplanovano = false;
+  let scanScheduled = false;
   new MutationObserver(() => {
-    if (!naplanovano) {
-      naplanovano = true;
-      setTimeout(zkontrolujZed, 500);
+    if (!scanScheduled) {
+      scanScheduled = true;
+      setTimeout(scanFeed, 500);
     }
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();
