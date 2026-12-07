@@ -1,2 +1,5 @@
 # Soubory, které si vytváří Chrome při načtení rozbaleného rozšíření
 _metadata/
+
+# Podrobná dokumentace, jen lokálně
+DETAILS.md

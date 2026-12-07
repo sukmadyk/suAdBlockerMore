@@ -83,7 +83,7 @@ export async function aplikujNastaveni() {
       id: ID_SKRYVANI,
       matches: ['<all_urls>'],
       excludeMatches: vynechat,
-      css: ['skryt.css'],
+      css: ['css/skryt.css'],
       runAt: 'document_start',
       allFrames: true
     },
@@ -93,7 +93,7 @@ export async function aplikujNastaveni() {
       id: ID_TWITCH,
       matches: ['*://*.twitch.tv/*'],
       excludeMatches: vynechat,
-      js: ['twitch.js'],
+      js: ['js/twitch.js'],
       world: 'MAIN',
       runAt: 'document_start'
     },
@@ -102,7 +102,7 @@ export async function aplikujNastaveni() {
       id: ID_KICK,
       matches: ['*://*.kick.com/*'],
       excludeMatches: vynechat,
-      js: ['kick.js'],
+      js: ['js/kick.js'],
       world: 'MAIN',
       runAt: 'document_start'
     },
@@ -111,8 +111,8 @@ export async function aplikujNastaveni() {
       id: ID_FACEBOOK,
       matches: ['*://*.facebook.com/*'],
       excludeMatches: vynechat,
-      css: ['facebook.css'],
-      js: ['facebook.js'],
+      css: ['css/facebook.css'],
+      js: ['js/facebook.js'],
       runAt: 'document_start'
     }
   ];
