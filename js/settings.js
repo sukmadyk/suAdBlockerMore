@@ -3,7 +3,7 @@
 //
 // Seznam vypnutých webů je uložený v chrome.storage.local a promítá se do dvou míst:
 //  1. dynamické pravidlo declarativeNetRequest, které na těchto webech povolí všechny požadavky,
-//  2. registrace skriptů vkládaných do stránek (hide-ads.css, twitch.js, kick.js, facebook.*), která tyto weby vynechá.
+//  2. registrace skriptů vkládaných do stránek (hide-ads.css, twitch.js, kick.js, facebook.*, 9gag.js), která tyto weby vynechá.
 
 const STORAGE_KEY = 'disabledSites';
 // Verze do 0.6.1 ukládaly seznam pod tímto klíčem; při prvním načtení se převede na nový.
@@ -13,6 +13,7 @@ const HIDE_ADS_SCRIPT_ID = 'hide-ads';
 const TWITCH_SCRIPT_ID = 'twitch-ads';
 const KICK_SCRIPT_ID = 'kick-ads';
 const FACEBOOK_SCRIPT_ID = 'facebook-ads';
+const NINEGAG_SCRIPT_ID = '9gag-ads';
 
 // Z adresy stránky udělá doménu, se kterou plugin pracuje ("https://www.idnes.cz/x" → "idnes.cz").
 // Pro stránky, které nejsou běžné weby (chrome://, soubory…), vrátí null.
@@ -122,6 +123,15 @@ export async function applySettings() {
       excludeMatches,
       css: ['css/facebook.css'],
       js: ['js/facebook.js'],
+      runAt: 'document_start'
+    },
+    {
+      // Reklamní bloky a celoobrazovková reklama na 9gag. Skrývá je skript, ne CSS soubor,
+      // protože 9gag CSS vložené pluginem vyřadí (viz js/9gag.js).
+      id: NINEGAG_SCRIPT_ID,
+      matches: ['*://*.9gag.com/*'],
+      excludeMatches,
+      js: ['js/9gag.js'],
       runAt: 'document_start'
     }
   ];
