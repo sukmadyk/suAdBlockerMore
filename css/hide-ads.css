@@ -31,6 +31,12 @@ div[id^="taboola-"],
 .etarget,
 [id^="etarget"],
 
+/* Seznam (novinky.cz, seznamzpravy.cz…): rámečky s reklamou z <číslo>.c-ko.imedia.cz,
+   načítané přes adresu webu (/sme…). Úseky jsou zakódovaný název serveru, viz DETAILS.md. */
+iframe[src*="djt1Mzd2MTU9PDE5djsi/"],
+iframe[src*="O3UzN3YxNT08MTl2OyI/"],
+iframe[src*="dTM3djE1PTwxOXY7Ig/"],
+
 /* Obvyklé názvy reklamních bloků */
 .ad-banner,
 .ad-container,

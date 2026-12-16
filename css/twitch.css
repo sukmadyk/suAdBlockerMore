@@ -1,0 +1,11 @@
+/*
+  Reklamní plochy na stránkách Twitche (mimo samotný stream).
+  Twitch je označuje aria-label="Advertisement", např. pruh nahoře na stránce Procházet
+  (#directory-banner, data-a-target="browse-banner-ad-slot" / "directory-banner-ad-slot").
+*/
+
+#directory-banner,
+[data-a-target$="banner-ad-slot"],
+[aria-label="Advertisement"] {
+  display: none !important;
+}

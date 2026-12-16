@@ -69,5 +69,14 @@
         "trackad.cz"
       ]
     }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "regexFilter": "^https?://[^/]+/sme[^/]{16}YysrKHYrPSI2OTV2OyI=*/v[0-9]+/xhr([/?]|$)",
+      "isUrlFilterCaseSensitive": true
+    }
   }
 ]

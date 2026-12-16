@@ -3,7 +3,7 @@
 //
 // Seznam vypnutých webů je uložený v chrome.storage.local a promítá se do dvou míst:
 //  1. dynamické pravidlo declarativeNetRequest, které na těchto webech povolí všechny požadavky,
-//  2. registrace skriptů vkládaných do stránek (hide-ads.css, twitch.js, kick.js, facebook.*, 9gag.js), která tyto weby vynechá.
+//  2. registrace skriptů vkládaných do stránek (hide-ads.css, twitch.*, kick.js, facebook.*, 9gag.js), která tyto weby vynechá.
 
 const STORAGE_KEY = 'disabledSites';
 // Verze do 0.6.1 ukládaly seznam pod tímto klíčem; při prvním načtení se převede na nový.
@@ -11,6 +11,7 @@ const LEGACY_STORAGE_KEY = 'vypnuteWeby';
 const ALLOW_RULE_ID = 1;
 const HIDE_ADS_SCRIPT_ID = 'hide-ads';
 const TWITCH_SCRIPT_ID = 'twitch-ads';
+const TWITCH_HIDE_SCRIPT_ID = 'twitch-hide-ads';
 const KICK_SCRIPT_ID = 'kick-ads';
 const FACEBOOK_SCRIPT_ID = 'facebook-ads';
 const NINEGAG_SCRIPT_ID = '9gag-ads';
@@ -105,6 +106,15 @@ export async function applySettings() {
       excludeMatches,
       js: ['js/twitch.js'],
       world: 'MAIN',
+      runAt: 'document_start'
+    },
+    {
+      // Reklamní plochy na stránkách Twitche mimo stream (pruh nahoře na stránce Procházet).
+      // Samostatně, protože twitch.js běží ve světě MAIN a CSS k němu nepatří.
+      id: TWITCH_HIDE_SCRIPT_ID,
+      matches: ['*://*.twitch.tv/*'],
+      excludeMatches,
+      css: ['css/twitch.css'],
       runAt: 'document_start'
     },
     {
